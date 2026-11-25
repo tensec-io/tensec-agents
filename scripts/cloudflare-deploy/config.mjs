@@ -87,9 +87,12 @@ export const CLASSIFIER_MODEL_PATTERNS = Object.freeze({
 // Durable Object migrations, oldest first. Fresh deployments start at v1 and
 // never created SchedulerDO; deployments that did (v2) retire it with v3.
 const MIGRATIONS_V1 = [{ tag: "v1", new_sqlite_classes: ["SessionDO"] }];
+// Fork delta: a control plane at v2 stays at v2. Cloudflare rejects the v3
+// delete (error 10074) because the deployed code no longer exports
+// SchedulerDO, so its unused namespace is left in place.
+const MIGRATIONS_V2 = [...MIGRATIONS_V1, { tag: "v2", new_sqlite_classes: ["SchedulerDO"] }];
 const MIGRATIONS_WITH_SCHEDULER_RETIREMENT = [
-  ...MIGRATIONS_V1,
-  { tag: "v2", new_sqlite_classes: ["SchedulerDO"] },
+  ...MIGRATIONS_V2,
   { tag: "v3", deleted_classes: ["SchedulerDO"] },
 ];
 
@@ -601,7 +604,8 @@ export function sandboxArtifactName(s, hash) {
 
 /** Durable Object migrations for a control plane currently at `currentTag`. */
 export function controlPlaneMigrations(currentTag) {
-  if (currentTag === "v2" || currentTag === "v3") return MIGRATIONS_WITH_SCHEDULER_RETIREMENT;
+  if (currentTag === "v2") return MIGRATIONS_V2;
+  if (currentTag === "v3") return MIGRATIONS_WITH_SCHEDULER_RETIREMENT;
   if (currentTag === null || currentTag === undefined || currentTag === "" || currentTag === "v1") {
     return MIGRATIONS_V1;
   }
