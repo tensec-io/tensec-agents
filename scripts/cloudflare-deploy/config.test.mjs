@@ -137,15 +137,17 @@ test("fresh and v1 control planes get only the SessionDO migration", () => {
   }
 });
 
-test("a v2 control plane retires SchedulerDO and a v3 one stays put", () => {
-  for (const tag of ["v2", "v3"]) {
-    const migrations = controlPlaneMigrations(tag);
-    assert.deepEqual(
-      migrations.map((m) => m.tag),
-      ["v1", "v2", "v3"]
-    );
-    assert.deepEqual(migrations.at(-1), { tag: "v3", deleted_classes: ["SchedulerDO"] });
-  }
+test("v2 and v3 control planes both stay put", () => {
+  assert.deepEqual(
+    controlPlaneMigrations("v2").map((m) => m.tag),
+    ["v1", "v2"]
+  );
+  const v3 = controlPlaneMigrations("v3");
+  assert.deepEqual(
+    v3.map((m) => m.tag),
+    ["v1", "v2", "v3"]
+  );
+  assert.deepEqual(v3.at(-1), { tag: "v3", deleted_classes: ["SchedulerDO"] });
 });
 
 test("an unknown migration tag refuses to deploy", () => {

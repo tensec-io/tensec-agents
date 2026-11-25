@@ -93,7 +93,7 @@ export const MODEL_CATALOG = [
         default: true,
         reasoning: {
           efforts: ["low", "medium", "high", "xhigh", "max"],
-          default: "high",
+          default: "medium",
         },
       },
       {
