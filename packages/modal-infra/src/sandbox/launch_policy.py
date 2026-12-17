@@ -28,6 +28,9 @@ VM_DEFAULT_MEMORY_LIMIT_MIB = 4096
 MODAL_DEFAULT_CPU_CORES = 0.125
 MODAL_DEFAULT_MEMORY_MIB = 128
 MAX_RESOURCE_UINT32 = (1 << 32) - 1
+# Without a region Modal may place sandboxes anywhere, so credentials used inside them
+# appear in provider audit logs from outside the US.
+SANDBOX_REGION = "us"
 
 
 class InvalidDockerSettingsError(ValueError):
@@ -120,8 +123,8 @@ def docker_base_image() -> modal.Image:
 
 
 def launch_kwargs(launch: ModalLaunch) -> dict[str, Any]:
-    """One mapping for outer allocation resources and VM runtime selection."""
-    result: dict[str, Any] = {}
+    """One mapping for placement, outer allocation resources and VM runtime selection."""
+    result: dict[str, Any] = {"region": SANDBOX_REGION}
     if launch.enabled:
         result["experimental_options"] = {"vm_runtime": True}
     if launch.cpu_cores is not None:

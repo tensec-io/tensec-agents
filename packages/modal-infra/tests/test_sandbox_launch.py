@@ -157,6 +157,7 @@ async def test_launch_matrix_preserves_common_and_source_specific_behavior(
     assert captured["command"] == ("python", "-m", "sandbox_runtime.entrypoint")
     assert kwargs["image"] is expected_image
     assert kwargs["timeout"] == timeout_seconds
+    assert kwargs["region"] == "us"
     assert kwargs.get("cpu") == expected_cpu
     assert kwargs.get("memory") == expected_memory
     assert kwargs["encrypted_ports"] == [9000, 9001, 9002, 3000]

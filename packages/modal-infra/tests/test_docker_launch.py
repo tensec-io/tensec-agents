@@ -49,7 +49,7 @@ def test_standard_defaults_preserve_existing_launch(settings):
     launch = parse_launch("modal", settings)
 
     assert launch == ModalLaunch(backend="modal")
-    assert launch_kwargs(launch) == {}
+    assert launch_kwargs(launch) == {"region": "us"}
     assert docker_runtime_env(launch) == {DOCKER_ENABLED_ENV_VAR: "false"}
 
 
@@ -64,6 +64,7 @@ def test_launch_policy_maps_vm_backend_and_resources():
         memory_limit_mib=4096,
     )
     assert launch_kwargs(launch) == {
+        "region": "us",
         "experimental_options": {"vm_runtime": True},
         "cpu": (2.0, 2.0),
         "memory": (4096, 4096),
@@ -161,6 +162,7 @@ def test_pending_vm_reference_rejects_malformed_values(reference):
 )
 def test_vm_owns_defaults_for_absent_or_null_resources(settings):
     assert launch_kwargs(parse_launch("modal-vm", settings)) == {
+        "region": "us",
         "cpu": (0.5, 2),
         "memory": (2048, 4096),
         "experimental_options": {"vm_runtime": True},
@@ -201,7 +203,7 @@ def test_vm_default_limits_do_not_constrain_larger_requests():
 
 def test_standard_limit_only_uses_provider_default_requests():
     kwargs = launch_kwargs(parse_launch("modal", {"cpuLimitCores": 2, "memoryLimitMib": 4096}))
-    assert kwargs == {"cpu": (0.125, 2), "memory": (128, 4096)}
+    assert kwargs == {"region": "us", "cpu": (0.125, 2), "memory": (128, 4096)}
 
 
 @pytest.mark.parametrize("backend", ["modal", "modal-vm"])

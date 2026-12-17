@@ -469,6 +469,7 @@ async def test_create_build_sandbox_selects_the_variant_from_frozen_settings(
     assert launch.sandbox_backend == ("modal-vm" if docker_enabled else "modal")
     kwargs = create.aio.await_args.kwargs
     sandbox_create_request(*create.aio.await_args.args, **kwargs)
+    assert kwargs["region"] == "us"
     assert kwargs["env"][DOCKER_ENABLED_ENV_VAR] == ("true" if docker_enabled else "false")
     if docker_enabled:
         assert kwargs["image"] is docker_image
