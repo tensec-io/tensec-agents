@@ -89,8 +89,18 @@ export const MODEL_CATALOG = [
       {
         id: "anthropic/claude-sonnet-5-5",
         name: "Claude Sonnet 5.5",
-        description: "Latest Sonnet, fast and intelligent",
+        description: "Fast and intelligent",
         default: true,
+        reasoning: {
+          efforts: ["low", "medium", "high", "xhigh", "max"],
+          default: "medium",
+        },
+      },
+      // Fork-only: drop the Sonnet 5.6 and Opus 5.6 commit once upstream ships both models.
+      {
+        id: "anthropic/claude-sonnet-5-6",
+        name: "Claude Sonnet 5.6",
+        description: "Latest Sonnet, fast and intelligent",
         reasoning: {
           efforts: ["low", "medium", "high", "xhigh", "max"],
           default: "medium",
@@ -132,6 +142,16 @@ export const MODEL_CATALOG = [
       {
         id: "anthropic/claude-opus-5-5",
         name: "Claude Opus 5.5",
+        description: "Long-running agentic coding",
+        reasoning: {
+          efforts: ["low", "medium", "high", "xhigh", "max"],
+          default: "high",
+        },
+      },
+      // Fork-only: drop the Sonnet 5.6 and Opus 5.6 commit once upstream ships both models.
+      {
+        id: "anthropic/claude-opus-5-6",
+        name: "Claude Opus 5.6",
         description: "Latest Opus, long-running agentic coding",
         reasoning: {
           efforts: ["low", "medium", "high", "xhigh", "max"],

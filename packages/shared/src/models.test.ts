@@ -29,11 +29,13 @@ const ANTHROPIC_MODELS = [
   "anthropic/claude-sonnet-4-6",
   "anthropic/claude-sonnet-5",
   "anthropic/claude-sonnet-5-5",
+  "anthropic/claude-sonnet-5-6",
   "anthropic/claude-opus-4-6",
   "anthropic/claude-opus-4-7",
   "anthropic/claude-opus-4-8",
   "anthropic/claude-opus-5",
   "anthropic/claude-opus-5-5",
+  "anthropic/claude-opus-5-6",
   "anthropic/claude-fable-5",
   "anthropic/claude-fable-5-1",
   "anthropic/claude-fable-5-2",
@@ -546,8 +548,10 @@ describe("model utilities", () => {
     expect(getDefaultReasoningEffort("anthropic/claude-opus-4-8")).toBe("high");
     expect(getDefaultReasoningEffort("anthropic/claude-sonnet-5")).toBe("high");
     expect(getDefaultReasoningEffort("anthropic/claude-sonnet-5-5")).toBe("medium");
+    expect(getDefaultReasoningEffort("anthropic/claude-sonnet-5-6")).toBe("medium");
     expect(getDefaultReasoningEffort("anthropic/claude-opus-5")).toBe("high");
     expect(getDefaultReasoningEffort("anthropic/claude-opus-5-5")).toBe("high");
+    expect(getDefaultReasoningEffort("anthropic/claude-opus-5-6")).toBe("high");
     expect(getDefaultReasoningEffort("anthropic/claude-fable-5")).toBe("high");
     expect(getDefaultReasoningEffort("anthropic/claude-fable-5-1")).toBe("high");
     expect(getDefaultReasoningEffort("anthropic/claude-fable-5-2")).toBe("high");
@@ -578,6 +582,10 @@ describe("model utilities", () => {
       efforts: ["low", "medium", "high", "xhigh", "max"],
       default: "medium",
     });
+    expect(getReasoningConfig("anthropic/claude-sonnet-5-6")).toEqual({
+      efforts: ["low", "medium", "high", "xhigh", "max"],
+      default: "medium",
+    });
     expect(getReasoningConfig("anthropic/claude-opus-4-8")).toEqual({
       efforts: ["low", "medium", "high", "xhigh", "max"],
       default: "high",
@@ -587,6 +595,10 @@ describe("model utilities", () => {
       default: "high",
     });
     expect(getReasoningConfig("anthropic/claude-opus-5-5")).toEqual({
+      efforts: ["low", "medium", "high", "xhigh", "max"],
+      default: "high",
+    });
+    expect(getReasoningConfig("anthropic/claude-opus-5-6")).toEqual({
       efforts: ["low", "medium", "high", "xhigh", "max"],
       default: "high",
     });
